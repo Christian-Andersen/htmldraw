@@ -32,9 +32,11 @@ jobs:
 
       - run: npm run build
 
+      - run: mkdir -p out && cp index.html out/
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: index.html
+          path: out
 
   deploy:
     environment:
