@@ -477,6 +477,7 @@ function exportPNG() {
 }
 
 // UI wiring
+if (localStorage.getItem("htmldraw:theme") === "dark") document.documentElement.classList.add("dark");
 const tb = document.getElementById("toolbar")!;
 const dark = document.documentElement.classList.contains("dark") || window.matchMedia("(prefers-color-scheme: dark)").matches;
 const colors = [
@@ -523,7 +524,6 @@ clearBtn.addEventListener("click", () => {
 });
 tb.appendChild(clearBtn);
 
-if (localStorage.getItem("htmldraw:theme") === "dark") document.documentElement.classList.add("dark");
 const themeBtn = document.createElement("button");
 themeBtn.textContent = "Theme";
 themeBtn.addEventListener("click", () => {
