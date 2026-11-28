@@ -7,7 +7,8 @@
     "build:ts": "tsc",
     "build": "npm run build:ts && node build.js",
     "typecheck": "tsc --noEmit",
-    "test": "echo 'no tests'"
+    "test": "echo 'no tests'",
+    "start": "npm run build && xdg-open index.html"
   },
   "keywords": [],
   "type": "commonjs",
