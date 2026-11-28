@@ -477,7 +477,7 @@ function exportPNG() {
 }
 
 // UI wiring
-const tb = document.getElementById("tb")!;
+const tb = document.getElementById("toolbar")!;
 const colors = ["#1e1e1e", "#e03131", "#2f9e44", "#1971c2", "#f08c00", "#9c36b5"];
 for (const c of colors) {
   const b = document.createElement("button");
