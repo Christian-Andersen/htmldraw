@@ -377,7 +377,11 @@ window.addEventListener("keydown", (e) => {
     l: "line",
     t: "text",
   };
-  if (map[e.key.toLowerCase()]) { tool = map[e.key.toLowerCase()]; const btn = toolButtons[tool]; if (btn) setActiveToolBtn(btn); }
+  if (map[e.key.toLowerCase()]) {
+    tool = map[e.key.toLowerCase()];
+    const btn = toolButtons[tool];
+    if (btn) setActiveToolBtn(btn);
+  }
 });
 
 window.addEventListener("keyup", (e) => {
@@ -497,7 +501,11 @@ const toolsDef = [
 let lockTool = false;
 let activeToolBtn: HTMLButtonElement | null = null;
 const toolButtons: Record<string, HTMLButtonElement> = {};
-function setActiveToolBtn(b: HTMLButtonElement | null) { if (activeToolBtn) activeToolBtn.style.background = ""; activeToolBtn = b; if (b) b.style.background = "#4a5568"; }
+function setActiveToolBtn(b: HTMLButtonElement | null) {
+  if (activeToolBtn) activeToolBtn.style.background = "";
+  activeToolBtn = b;
+  if (b) b.style.background = "#4a5568";
+}
 function makeBtn(def: any) {
   const b = document.createElement("button");
   b.innerHTML = `<span style="font-size:16px">${def.icon}</span><span style="position:absolute;bottom:2px;right:4px;font-size:9px;opacity:.7">${def.shortcut}</span>`;
