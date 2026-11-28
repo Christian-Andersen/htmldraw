@@ -1,0 +1,19 @@
+{
+  "name": "htmldraw",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build:ts": "tsc",
+    "build": "npm run build:ts && node build.js",
+    "typecheck": "tsc --noEmit",
+    "test": "echo 'no tests'"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "typescript": "^7.0.2"
+  }
+}
