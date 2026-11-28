@@ -522,10 +522,12 @@ clearBtn.addEventListener("click", () => {
 });
 tb.appendChild(clearBtn);
 
+if (localStorage.getItem("htmldraw:theme") === "dark") document.documentElement.classList.add("dark");
 const themeBtn = document.createElement("button");
 themeBtn.textContent = "Theme";
 themeBtn.addEventListener("click", () => {
   document.documentElement.classList.toggle("dark");
+  localStorage.setItem("htmldraw:theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
 });
 tb.appendChild(themeBtn);
 window.addEventListener("resize", resizeCanvas);
