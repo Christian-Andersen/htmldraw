@@ -501,7 +501,11 @@ function makeBtn(def: any) {
   b.style.width = "36px";
   b.style.height = "36px";
   b.addEventListener("click", () => {
-    if (def.key === "lock") { lockTool = !lockTool; b.textContent = lockTool ? "🔒" : "🔓"; return; }
+    if (def.key === "lock") {
+      lockTool = !lockTool;
+      b.textContent = lockTool ? "🔒" : "🔓";
+      return;
+    }
     tool = def.tool;
     if (activeToolBtn) activeToolBtn.style.background = "";
     activeToolBtn = b;
@@ -513,17 +517,22 @@ function makeBtn(def: any) {
 const lockBtn = makeBtn(toolsDef[0]);
 tb.appendChild(lockBtn);
 // divider
-const div1 = document.createElement("div"); div1.style.cssText="width:1px;height:24px;background:#444;margin:0 4px;"; tb.appendChild(div1);
+const div1 = document.createElement("div");
+div1.style.cssText = "width:1px;height:24px;background:#444;margin:0 4px;";
+tb.appendChild(div1);
 // hand/select...
 for (let i = 1; i < 3; i++) tb.appendChild(makeBtn(toolsDef[i]));
 // divider? no
 for (let i = 3; i < toolsDef.length - 1; i++) tb.appendChild(makeBtn(toolsDef[i]));
-const div2 = document.createElement("div"); div2.style.cssText="width:1px;height:24px;background:#444;margin:0 4px;"; tb.appendChild(div2);
-tb.appendChild(makeBtn(toolsDef[toolsDef.length-1]));
+const div2 = document.createElement("div");
+div2.style.cssText = "width:1px;height:24px;background:#444;margin:0 4px;";
+tb.appendChild(div2);
+tb.appendChild(makeBtn(toolsDef[toolsDef.length - 1]));
 // more
 const moreBtn = document.createElement("button");
 moreBtn.textContent = "⋮";
-moreBtn.style.width="36px"; moreBtn.style.height="36px";
+moreBtn.style.width = "36px";
+moreBtn.style.height = "36px";
 tb.appendChild(moreBtn);
 
 // color swatches
@@ -532,7 +541,9 @@ for (const c of colors) {
   const b = document.createElement("button");
   b.className = "colorbtn";
   b.style.background = c;
-  b.addEventListener("click", () => { strokeColor = c; });
+  b.addEventListener("click", () => {
+    strokeColor = c;
+  });
   tb.appendChild(b);
 }
 const exportBtn = document.createElement("button");
@@ -541,9 +552,30 @@ exportBtn.addEventListener("click", exportPNG);
 tb.appendChild(exportBtn);
 const clearBtn = document.createElement("button");
 clearBtn.textContent = "Clear";
-clearBtn.addEventListener("click", () => { if (!confirm("Clear canvas?")) return; scene.shapes = []; selected = null; pushHistory(); save(); render(); });
+clearBtn.addEventListener("click", () => {
+  if (!confirm("Clear canvas?")) return;
+  scene.shapes = [];
+  selected = null;
+  pushHistory();
+  save();
+  render();
+});
 tb.appendChild(clearBtn);
 
+const undob = document.getElementById("undobtn");
+const redob = document.getElementById("redobtn");
+if (undob)
+  undob.addEventListener("click", () => {
+    undo();
+    render();
+    save();
+  });
+if (redob)
+  redob.addEventListener("click", () => {
+    redo();
+    render();
+    save();
+  });
 window.addEventListener("resize", resizeCanvas);
 load();
 resizeCanvas();
