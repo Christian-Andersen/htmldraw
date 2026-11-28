@@ -30,8 +30,6 @@ jobs:
 
       - run: npx prek run --all-files
 
-      - run: npm run build
-
       - run: mkdir -p out && cp index.html out/
 
       - uses: actions/upload-pages-artifact@v3

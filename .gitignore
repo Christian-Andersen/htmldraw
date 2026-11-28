@@ -3,3 +3,4 @@ dist/
 index.html
 *.log
 .DS_Store
+out/
