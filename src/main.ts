@@ -313,6 +313,8 @@ canvas.addEventListener("pointerup", (_e) => {
   }
   if (drawing) {
     scene.shapes.push(drawing);
+    selected = drawing.id;
+    if (!lockTool) tool = "select";
     drawing = null;
     pushHistory();
     save();
