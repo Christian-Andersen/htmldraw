@@ -35,7 +35,7 @@ const canvas = document.getElementById("c") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d")!;
 
 let tool: ShapeType | "select" = "pen";
-let strokeColor = "#1e1e1e";
+let strokeColor = window.matchMedia("(prefers-color-scheme: dark)").matches ? "#e5e5e5" : "#1e1e1e";
 let fillColor = "transparent";
 let strokeWidth = 2;
 let drawing: Shape | null = null;
