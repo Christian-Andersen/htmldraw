@@ -478,7 +478,14 @@ function exportPNG() {
 
 // UI wiring
 const tb = document.getElementById("toolbar")!;
-const colors = [window.matchMedia("(prefers-color-scheme: dark)").matches ? "#e5e5e5" : "#1e1e1e", "#e03131", "#2f9e44", "#1971c2", "#f08c00", "#9c36b5"];
+const colors = [
+  window.matchMedia("(prefers-color-scheme: dark)").matches ? "#e5e5e5" : "#1e1e1e",
+  "#e03131",
+  "#2f9e44",
+  "#1971c2",
+  "#f08c00",
+  "#9c36b5",
+];
 for (const c of colors) {
   const b = document.createElement("button");
   b.style.background = c;
@@ -514,6 +521,12 @@ clearBtn.addEventListener("click", () => {
 });
 tb.appendChild(clearBtn);
 
+const themeBtn = document.createElement("button");
+themeBtn.textContent = "Theme";
+themeBtn.addEventListener("click", () => {
+  document.documentElement.classList.toggle("dark");
+});
+tb.appendChild(themeBtn);
 window.addEventListener("resize", resizeCanvas);
 load();
 resizeCanvas();
