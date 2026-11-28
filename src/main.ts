@@ -513,6 +513,7 @@ tb.appendChild(exportBtn);
 const clearBtn = document.createElement("button");
 clearBtn.textContent = "Clear";
 clearBtn.addEventListener("click", () => {
+  if (!confirm("Clear canvas?")) return;
   scene.shapes = [];
   selected = null;
   pushHistory();
