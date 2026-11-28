@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>htmldraw</title>
 <style>
-  html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:sans-serif;}
-  #toolbar{position:fixed;top:8px;left:8px;display:flex;gap:4px;z-index:10;background:#fff;padding:4px;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15);}
-  #toolbar button{border:1px solid #ccc;background:#f8f8f8;padding:4px 8px;border-radius:4px;cursor:pointer;}
-  #toolbar button.colorbtn{width:24px;height:24px;padding:0;}
+  :root{color-scheme:light dark;}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#fff;color:#1e1e1e;}
+  @media (prefers-color-scheme:dark){html,body{background:#1e1e1e;color:#e5e5e5;}}
+  #toolbar{position:fixed;top:8px;left:8px;display:flex;gap:4px;z-index:10;background:#fff;padding:4px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15);align-items:center;}
+  @media (prefers-color-scheme:dark){#toolbar{background:#2b2b2b;}}
+  #toolbar button{border:1px solid #ccc;background:#f8f8f8;padding:4px 8px;border-radius:6px;cursor:pointer;}
+  @media (prefers-color-scheme:dark){#toolbar button{background:#3a3a3a;color:#e5e5e5;border-color:#555;}}
+  #toolbar button.colorbtn{width:24px;height:24px;padding:0;border-radius:50%;}
   canvas{display:block;}
 </style>
 </head>
