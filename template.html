@@ -6,16 +6,25 @@
 <title>htmldraw</title>
 <style>
   html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:system-ui,sans-serif;background:#121212;color:#e5e5e5;}
-  #toolbar{position:fixed;top:8px;left:8px;display:flex;gap:4px;z-index:10;background:#1e1e1e;padding:4px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.4);align-items:center;}
-  #toolbar button{border:1px solid #444;background:#2a2a2a;padding:4px 8px;border-radius:6px;cursor:pointer;color:#e5e5e5;}
-  #toolbar button.colorbtn{width:24px;height:24px;padding:0;border-radius:50%;}
+  #tb-left,#tb-center,#tb-right{position:fixed;top:8px;z-index:10;background:#1e1e1e;padding:4px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.4);display:flex;gap:4px;align-items:center;}
+  #tb-left{left:8px;flex-direction:column;align-items:flex-start;}
+  #tb-center{left:50%;transform:translateX(-50%);}
+  #tb-right{right:8px;flex-direction:column;align-items:flex-start;}
+  #tb-left button,#tb-center button,#tb-right button{border:1px solid #444;background:#2a2a2a;padding:4px 8px;border-radius:6px;cursor:pointer;color:#e5e5e5;display:flex;align-items:center;justify-content:center;}
+  #tb-left svg,#tb-center svg,#tb-right svg{width:20px;height:20px;}
+  #tb-left button.colorbtn,#tb-right button.colorbtn{width:24px;height:24px;padding:0;border-radius:50%;}
   canvas{display:block;}
+  #props input[type=range]{accent-color:#4a90d9;}
+  #tb-center button.active{background:#4a5568;}
+  label.swatch{display:flex;align-items:center;gap:6px;font-size:11px;color:#aaa;white-space:nowrap;}
+  .barrow{display:flex;flex-direction:column;gap:2px;}
 </style>
 </head>
 <body>
-<div id="toolbar"></div>
+<div id="tb-left"></div>
+<div id="tb-center"></div>
+<div id="tb-right"></div>
 <div id="hint" style="position:fixed;top:52px;left:12px;color:#aaa;font-size:12px;">Enter to add text</div>
-<div id="props" style="position:fixed;left:8px;top:70px;width:200px;background:#1e1e1e;border:1px solid #333;border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:8px;"></div>
 <div id="bottomleft" style="position:fixed;bottom:8px;left:8px;display:flex;gap:4px;background:#1e1e1e;padding:4px;border-radius:8px;border:1px solid #333;align-items:center;">
   <span id="zoomlbl">100%</span>
   <button id="undobtn">↶</button>
