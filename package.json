@@ -13,6 +13,7 @@
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
+    "@j178/prek": "^0.5.12",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.95.0",
     "typescript": "^7.0.2"
