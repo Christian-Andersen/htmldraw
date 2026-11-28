@@ -35,7 +35,7 @@ const canvas = document.getElementById("c") as HTMLCanvasElement;
 const ctx = canvas.getContext("2d")!;
 
 let tool: ShapeType | "select" = "pen";
-let strokeColor = window.matchMedia("(prefers-color-scheme: dark)").matches ? "#e5e5e5" : "#1e1e1e";
+let strokeColor = "#e5e5e5";
 let fillColor = "transparent";
 let strokeWidth = 2;
 let drawing: Shape | null = null;
@@ -477,17 +477,8 @@ function exportPNG() {
 }
 
 // UI wiring
-if (localStorage.getItem("htmldraw:theme") === "dark") document.documentElement.classList.add("dark");
 const tb = document.getElementById("toolbar")!;
-const dark = document.documentElement.classList.contains("dark") || window.matchMedia("(prefers-color-scheme: dark)").matches;
-const colors = [
-  dark ? "#e5e5e5" : "#1e1e1e",
-  "#e03131",
-  "#2f9e44",
-  "#1971c2",
-  "#f08c00",
-  "#9c36b5",
-];
+const colors = ["#e5e5e5", "#e03131", "#2f9e44", "#1971c2", "#f08c00", "#9c36b5"];
 let firstColorBtn: HTMLButtonElement | null = null;
 for (const c of colors) {
   const b = document.createElement("button");
@@ -525,14 +516,6 @@ clearBtn.addEventListener("click", () => {
 });
 tb.appendChild(clearBtn);
 
-const themeBtn = document.createElement("button");
-themeBtn.textContent = "Theme";
-themeBtn.addEventListener("click", () => {
-  const dark = document.documentElement.classList.toggle("dark");
-  localStorage.setItem("htmldraw:theme", dark ? "dark" : "light");
-  if (firstColorBtn) firstColorBtn.style.background = dark ? "#e5e5e5" : "#1e1e1e";
-});
-tb.appendChild(themeBtn);
 window.addEventListener("resize", resizeCanvas);
 load();
 resizeCanvas();
