@@ -478,8 +478,9 @@ function exportPNG() {
 
 // UI wiring
 const tb = document.getElementById("toolbar")!;
+const dark = document.documentElement.classList.contains("dark") || window.matchMedia("(prefers-color-scheme: dark)").matches;
 const colors = [
-  window.matchMedia("(prefers-color-scheme: dark)").matches ? "#e5e5e5" : "#1e1e1e",
+  dark ? "#e5e5e5" : "#1e1e1e",
   "#e03131",
   "#2f9e44",
   "#1971c2",
