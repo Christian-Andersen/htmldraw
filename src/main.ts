@@ -478,45 +478,72 @@ function exportPNG() {
 
 // UI wiring
 const tb = document.getElementById("toolbar")!;
+const toolsDef = [
+  { key: "lock", icon: "🔓", shortcut: "", tool: null },
+  { key: "hand", icon: "✋", shortcut: "H", tool: "hand" },
+  { key: "select", icon: "↖", shortcut: "V", tool: "select" },
+  { key: "rect", icon: "▭", shortcut: "R", tool: "rect" },
+  { key: "diamond", icon: "◊", shortcut: "D", tool: "rect" },
+  { key: "ellipse", icon: "○", shortcut: "O", tool: "ellipse" },
+  { key: "arrow", icon: "↗", shortcut: "A", tool: "line" },
+  { key: "line", icon: "/", shortcut: "L", tool: "line" },
+  { key: "pen", icon: "✎", shortcut: "P", tool: "pen" },
+  { key: "text", icon: "T", shortcut: "T", tool: "text" },
+  { key: "note", icon: "📝", shortcut: "N", tool: "text" },
+  { key: "eraser", icon: "⌫", shortcut: "E", tool: "select" },
+];
+let lockTool = false;
+let activeToolBtn: HTMLButtonElement | null = null;
+function makeBtn(def: any) {
+  const b = document.createElement("button");
+  b.innerHTML = `<span style="font-size:16px">${def.icon}</span><span style="position:absolute;bottom:2px;right:4px;font-size:9px;opacity:.7">${def.shortcut}</span>`;
+  b.style.position = "relative";
+  b.style.width = "36px";
+  b.style.height = "36px";
+  b.addEventListener("click", () => {
+    if (def.key === "lock") { lockTool = !lockTool; b.textContent = lockTool ? "🔒" : "🔓"; return; }
+    tool = def.tool;
+    if (activeToolBtn) activeToolBtn.style.background = "";
+    activeToolBtn = b;
+    b.style.background = "#4a5568";
+  });
+  return b;
+}
+// lock
+const lockBtn = makeBtn(toolsDef[0]);
+tb.appendChild(lockBtn);
+// divider
+const div1 = document.createElement("div"); div1.style.cssText="width:1px;height:24px;background:#444;margin:0 4px;"; tb.appendChild(div1);
+// hand/select...
+for (let i = 1; i < 3; i++) tb.appendChild(makeBtn(toolsDef[i]));
+// divider? no
+for (let i = 3; i < toolsDef.length - 1; i++) tb.appendChild(makeBtn(toolsDef[i]));
+const div2 = document.createElement("div"); div2.style.cssText="width:1px;height:24px;background:#444;margin:0 4px;"; tb.appendChild(div2);
+tb.appendChild(makeBtn(toolsDef[toolsDef.length-1]));
+// more
+const moreBtn = document.createElement("button");
+moreBtn.textContent = "⋮";
+moreBtn.style.width="36px"; moreBtn.style.height="36px";
+tb.appendChild(moreBtn);
+
+// color swatches
 const colors = ["#e5e5e5", "#e03131", "#2f9e44", "#1971c2", "#f08c00", "#9c36b5"];
-let firstColorBtn: HTMLButtonElement | null = null;
 for (const c of colors) {
   const b = document.createElement("button");
-  b.style.background = c;
   b.className = "colorbtn";
-  b.addEventListener("click", () => {
-    strokeColor = c;
-  });
-  tb.appendChild(b);
-}
-const tools: (ShapeType | "select")[] = ["select", "pen", "rect", "ellipse", "line", "text"];
-for (const t of tools) {
-  const b = document.createElement("button");
-  b.textContent = t;
-  b.addEventListener("click", () => {
-    tool = t;
-  });
+  b.style.background = c;
+  b.addEventListener("click", () => { strokeColor = c; });
   tb.appendChild(b);
 }
 const exportBtn = document.createElement("button");
-exportBtn.textContent = "Export PNG";
+exportBtn.textContent = "PNG";
 exportBtn.addEventListener("click", exportPNG);
 tb.appendChild(exportBtn);
-
-// clear button
 const clearBtn = document.createElement("button");
 clearBtn.textContent = "Clear";
-clearBtn.addEventListener("click", () => {
-  if (!confirm("Clear canvas?")) return;
-  scene.shapes = [];
-  selected = null;
-  pushHistory();
-  save();
-  render();
-});
+clearBtn.addEventListener("click", () => { if (!confirm("Clear canvas?")) return; scene.shapes = []; selected = null; pushHistory(); save(); render(); });
 tb.appendChild(clearBtn);
 
 window.addEventListener("resize", resizeCanvas);
 load();
 resizeCanvas();
-pushHistory();
