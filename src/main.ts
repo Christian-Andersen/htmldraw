@@ -488,6 +488,7 @@ const colors = [
   "#f08c00",
   "#9c36b5",
 ];
+let firstColorBtn: HTMLButtonElement | null = null;
 for (const c of colors) {
   const b = document.createElement("button");
   b.style.background = c;
@@ -527,8 +528,9 @@ tb.appendChild(clearBtn);
 const themeBtn = document.createElement("button");
 themeBtn.textContent = "Theme";
 themeBtn.addEventListener("click", () => {
-  document.documentElement.classList.toggle("dark");
-  localStorage.setItem("htmldraw:theme", document.documentElement.classList.contains("dark") ? "dark" : "light");
+  const dark = document.documentElement.classList.toggle("dark");
+  localStorage.setItem("htmldraw:theme", dark ? "dark" : "light");
+  if (firstColorBtn) firstColorBtn.style.background = dark ? "#e5e5e5" : "#1e1e1e";
 });
 tb.appendChild(themeBtn);
 window.addEventListener("resize", resizeCanvas);
